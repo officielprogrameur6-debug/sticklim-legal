@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StickLim Suivi – Authorization / Autorisation</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#222}code{word-break:break-all;background:#f3f3f3;padding:.1rem .3rem;border-radius:4px}</style>
+</head>
+<body>
+<h1>StickLim Suivi</h1>
+<div id="ok" hidden>
+<p><strong>Authorization received.</strong> The creator can now close this page and return to the tool. / <strong>Autorisation reçue.</strong> Le créateur peut fermer cette page et retourner à l'outil.</p>
+<p>Code (single use, useless without the tool's private key / à usage unique, inutile sans la clé privée de l'outil):</p>
+<p><code id="code"></code></p>
+</div>
+<div id="ko" hidden>
+<p><strong>No authorization received.</strong> / <strong>Aucune autorisation reçue.</strong> <span id="err"></span></p>
+</div>
+<p><a href="./">StickLim Suivi</a> · <a href="conditions.html">Terms / Conditions</a> · <a href="confidentialite.html">Privacy / Confidentialité</a></p>
+<script>
+var p = new URLSearchParams(location.search);
+if (p.get("code")) { document.getElementById("code").textContent = p.get("code"); document.getElementById("ok").hidden = false; }
+else { document.getElementById("err").textContent = p.get("error_description") || p.get("error") || ""; document.getElementById("ko").hidden = false; }
+</script>
+</body>
+</html>
